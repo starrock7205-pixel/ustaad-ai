@@ -1,4 +1,4 @@
-[readme.md](https://github.com/user-attachments/files/34435745/readme_md.1.md)
+
 
 # 🛠️ USTAAD (ఉస్తాద్ / उस्ताद)
 
