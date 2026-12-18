@@ -1,22 +1,707 @@
 <!doctype html>
-<html lang="te" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Ustaad - AI Foreman for Electricians</title>
-    <meta name="description" content="Mobile-first AI foreman for Indian home electricians. Live voice and vision guidance in Telugu, Hindi, and English with safety gates and verified Skill Passport." />
-    <meta property="og:title" content="Ustaad - AI Foreman for Electricians" />
-    <meta property="og:description" content="Mobile-first AI foreman for Indian home electricians. Live voice and vision guidance in Telugu, Hindi, and English with safety gates and verified Skill Passport." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#121212" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#0f0f10] text-gray-100 antialiased selection:bg-[#FFC400] selection:text-black min-h-screen">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090D16">
+  <meta name="description" content="Ustaad AI — a voice-first vocational career mentor and customer discovery platform for skilled workers in India.">
+  <title>Ustaad AI — Field mentor</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090D16;
+      --card: #111827;
+      --raised: #151E2E;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.14);
+      --text: #F3F4F6;
+      --muted: #9AA6B8;
+      --dim: #6F7C90;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245,158,11,.12);
+      --green: #10B981;
+      --green-soft: rgba(16,185,129,.12);
+      --red: #FB7185;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 16px;
+      font: 15px/1.5 var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 85% -10%, rgba(245,158,11,.075), transparent 34rem),
+        radial-gradient(ellipse at -10% 45%, rgba(16,185,129,.045), transparent 32rem),
+        var(--bg);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1200px, calc(100% - clamp(24px, 6vw, 72px))); margin-inline: auto; }
+    .topbar { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:11px; min-width:0; text-decoration:none; }
+    .brand-mark { display:grid; place-items:center; flex:0 0 38px; height:38px; border:1px solid rgba(245,158,11,.34); border-radius:12px; color:var(--amber); background:var(--amber-soft); }
+    .brand-mark svg { width:21px; height:21px; }
+    .brand-name { font-size:1.05rem; font-weight:750; letter-spacing:-.035em; }
+    .brand-tag { color:var(--muted); font-size:.73rem; }
+    .top-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; min-width:0; }
+    .status-pill, .lang-switch { display:flex; align-items:center; border:1px solid var(--line); background:rgba(17,24,39,.72); border-radius:999px; }
+    .status-pill { gap:8px; padding:7px 11px; color:var(--muted); font-size:.76rem; white-space:nowrap; }
+    .pulse { width:7px; height:7px; background:var(--green); border-radius:50%; box-shadow:0 0 12px rgba(16,185,129,.65); }
+    .lang-switch { padding:3px; gap:2px; }
+    .lang-btn { border:0; padding:6px 9px; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; font-size:.75rem; }
+    .lang-btn[aria-pressed="true"] { background:var(--raised); color:var(--text); box-shadow:inset 0 0 0 1px var(--line-strong); }
+    .hero { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:24px; padding:clamp(30px,6vw,62px) 0 28px; }
+    .eyebrow { display:flex; align-items:center; gap:8px; color:var(--amber); text-transform:uppercase; letter-spacing:.13em; font:600 .68rem/1.5 var(--mono); }
+    .hero h1 { margin:10px 0 9px; max-width:720px; font-size:clamp(2rem,5vw,3.35rem); line-height:1.08; letter-spacing:-.055em; overflow-wrap:break-word; }
+    .hero h1 span { color:var(--amber); }
+    .hero p { margin:0; max-width:630px; color:var(--muted); font-size:clamp(.91rem,1.5vw,1.03rem); }
+    .hero-note { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.77rem; }
+    .hero-note svg { flex:0 0 18px; color:var(--green); }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(280px,.92fr); gap:18px; align-items:start; padding-bottom:48px; }
+    .main-column, .side-column { display:grid; gap:18px; min-width:0; }
+    .panel { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,22,35,.98)); }
+    .panel-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:20px 21px 16px; border-bottom:1px solid var(--line); }
+    .panel-title-wrap { min-width:0; }
+    .section-label { margin:0 0 3px; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; font:600 .65rem/1.5 var(--mono); }
+    .panel h2 { margin:0; font-size:clamp(1.05rem,2vw,1.24rem); line-height:1.3; letter-spacing:-.025em; overflow-wrap:break-word; }
+    .head-icon { flex:0 0 36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:11px; color:var(--amber); background:rgba(255,255,255,.025); }
+    .head-icon svg { width:18px; height:18px; }
+    .panel-body { padding:20px 21px; min-width:0; }
+    .field-label { display:block; margin:0 0 7px; color:#CBD3DF; font-size:.8rem; font-weight:600; }
+    .trade-select, .text-input, .text-area { width:100%; min-width:0; border:1px solid var(--line-strong); border-radius:10px; background:#0C1320; color:var(--text); outline:none; transition:border-color .18s,box-shadow .18s; }
+    .trade-select, .text-input { min-height:43px; padding:9px 12px; }
+    .text-area { min-height:106px; padding:12px; resize:vertical; }
+    .trade-select:focus, .text-input:focus, .text-area:focus { border-color:rgba(245,158,11,.7); box-shadow:0 0 0 3px rgba(245,158,11,.1); }
+    .text-area::placeholder, .text-input::placeholder { color:#647084; }
+    .form-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px; }
+    .scenario-label { margin:20px 0 9px; color:var(--muted); font-size:.76rem; font-weight:600; }
+    .scenario-list { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .scenario-btn { max-width:100%; border:1px solid var(--line); border-radius:9px; background:rgba(255,255,255,.025); padding:7px 10px; color:#C5CEDB; cursor:pointer; text-align:left; font-size:.75rem; overflow-wrap:break-word; transition:border-color .18s,background .18s,color .18s; }
+    .scenario-btn:hover { border-color:rgba(245,158,11,.4); background:var(--amber-soft); color:var(--text); }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:41px; border:1px solid transparent; border-radius:10px; padding:9px 14px; cursor:pointer; font-weight:650; font-size:.82rem; transition:transform .15s,background .15s,border-color .15s; }
+    .btn:active { transform:translateY(1px); }
+    .btn-primary { background:var(--amber); color:#1B160B; }
+    .btn-primary:hover { background:#FDBA33; }
+    .btn-secondary { background:rgba(255,255,255,.035); border-color:var(--line-strong); color:#D0D7E2; }
+    .btn-secondary:hover { border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.07); }
+    .btn-quiet { min-height:34px; padding:6px 10px; color:var(--muted); border-color:var(--line); background:transparent; font-size:.74rem; }
+    .btn svg { width:16px; height:16px; flex:0 0 16px; }
+    .mic-btn.listening { border-color:rgba(251,113,133,.5); color:var(--red); background:rgba(251,113,133,.1); animation:breathe 1.25s infinite; }
+    @keyframes breathe { 50% { box-shadow:0 0 0 5px rgba(251,113,133,.08); } }
+    .hint { margin:8px 0 0; color:var(--dim); font-size:.7rem; }
+    .notice { margin-top:15px; padding:10px 12px; border:1px solid rgba(245,158,11,.18); border-radius:9px; background:rgba(245,158,11,.055); color:#C4AE83; font-size:.72rem; }
+    .result { display:none; border-top:1px solid var(--line); }
+    .result.visible { display:block; }
+    .result-inner { padding:20px 21px 22px; }
+    .result-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:15px; }
+    .result-top h3 { margin:0; font-size:1rem; line-height:1.35; overflow-wrap:break-word; }
+    .tag { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid rgba(16,185,129,.25); border-radius:999px; color:#61DDB4; background:var(--green-soft); font:600 .64rem/1.4 var(--mono); }
+    .result-intro { margin:0 0 16px; color:var(--muted); font-size:.84rem; }
+    .result-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(160px,.8fr); gap:12px; }
+    .subcard { min-width:0; border:1px solid var(--line); border-radius:11px; padding:13px; background:rgba(7,12,21,.36); }
+    .subcard h4 { margin:0 0 10px; color:#DCE3ED; font-size:.78rem; }
+    .step-list, .tool-list { margin:0; padding:0; list-style:none; }
+    .step-list { display:grid; gap:9px; counter-reset:steps; }
+    .step-list li { position:relative; padding-left:29px; color:#B7C1D0; font-size:.76rem; overflow-wrap:break-word; counter-increment:steps; }
+    .step-list li::before { content:counter(steps,decimal-leading-zero); position:absolute; left:0; top:1px; color:var(--amber); font:600 .65rem/1.5 var(--mono); }
+    .tool-list { display:flex; flex-wrap:wrap; gap:6px; }
+    .tool-list li { border:1px solid var(--line); border-radius:6px; padding:4px 7px; color:#B7C1D0; font-size:.68rem; overflow-wrap:break-word; }
+    .cost-card { margin-top:12px; border:1px solid var(--line); border-radius:11px; background:rgba(7,12,21,.36); overflow:hidden; }
+    .cost-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid var(--line); }
+    .cost-head h4 { margin:0; font-size:.78rem; }
+    .cost-head span { color:var(--dim); font-size:.67rem; }
+    .cost-lines { padding:5px 14px; }
+    .cost-line { display:flex; justify-content:space-between; gap:12px; padding:7px 0; color:var(--muted); font-size:.73rem; }
+    .cost-line span:first-child { overflow-wrap:break-word; }
+    .cost-line strong { flex:0 0 auto; color:#DCE3ED; font:500 .75rem/1.5 var(--mono); }
+    .cost-total { display:flex; justify-content:space-between; gap:12px; padding:11px 14px; border-top:1px solid var(--line); background:rgba(245,158,11,.055); }
+    .cost-total span { color:#E8BD68; font-size:.76rem; font-weight:650; }
+    .cost-total strong { color:var(--amber); font:700 1rem/1.5 var(--mono); }
+    .safety-note { margin:12px 0 0; color:var(--dim); font-size:.7rem; }
+    .side-panel .panel-body { padding:17px; }
+    .profile-preview { display:flex; align-items:center; gap:12px; padding:13px; border:1px solid var(--line); border-radius:11px; background:rgba(7,12,21,.36); }
+    .avatar { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:linear-gradient(145deg,rgba(245,158,11,.2),rgba(16,185,129,.16)); color:var(--amber); font-weight:750; font-size:1rem; }
+    .profile-info { min-width:0; flex:1; }
+    .profile-name { margin:0; font-size:.9rem; font-weight:700; overflow-wrap:break-word; }
+    .profile-meta { margin:2px 0 0; color:var(--muted); font-size:.72rem; overflow-wrap:break-word; }
+    .verified { display:inline-flex; align-items:center; gap:4px; color:#61DDB4; font-size:.64rem; white-space:nowrap; }
+    .verified svg { width:13px; height:13px; }
+    .profile-rate { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 2px 2px; }
+    .profile-rate span { color:var(--muted); font-size:.74rem; }
+    .profile-rate strong { color:var(--amber); font:650 .93rem/1.5 var(--mono); }
+    .divider { height:1px; background:var(--line); margin:15px 0; }
+    .profile-form { display:grid; gap:11px; }
+    .profile-form .field-label { margin-bottom:5px; font-size:.72rem; }
+    .profile-form .text-input, .profile-form select { min-height:39px; padding:7px 10px; font-size:.8rem; }
+    .field-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(105px,.8fr); gap:9px; }
+    .save-note { min-height:1em; margin:-4px 0 0; color:#61DDB4; font-size:.68rem; }
+    .queue-head { display:flex; align-items:center; gap:8px; }
+    .count-badge { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:99px; background:var(--amber-soft); color:var(--amber); font:600 .67rem/1 var(--mono); }
+    .queue-list { display:grid; gap:9px; }
+    .lead-card { min-width:0; padding:12px; border:1px solid var(--line); border-radius:10px; background:rgba(7,12,21,.36); }
+    .lead-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .lead-title { margin:0; color:#E1E7EF; font-size:.76rem; font-weight:650; overflow-wrap:break-word; }
+    .lead-time { flex:0 0 auto; color:var(--dim); font:.61rem/1.5 var(--mono); }
+    .lead-detail { margin:6px 0 0; color:var(--muted); font-size:.69rem; overflow-wrap:break-word; }
+    .lead-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; }
+    .lead-status { color:var(--amber); font-size:.64rem; }
+    .lead-status.accepted { color:#61DDB4; }
+    .empty-state { padding:20px 10px; text-align:center; color:var(--dim); font-size:.74rem; }
+    .empty-state svg { display:block; width:25px; height:25px; margin:0 auto 8px; opacity:.7; }
+    .queue-footer { margin:10px 0 0; color:var(--dim); font-size:.65rem; }
+    footer { display:flex; justify-content:space-between; gap:14px; padding:18px 0 24px; border-top:1px solid var(--line); color:var(--dim); font-size:.68rem; }
+    footer p { margin:0; }
+    footer .links { display:flex; flex-wrap:wrap; gap:14px; justify-content:flex-end; }
+    footer a { color:#8995A8; text-decoration:none; }
+    footer a:hover { color:var(--amber); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (max-width:820px) {
+      .workspace { grid-template-columns:minmax(0,1fr); }
+      .side-column { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+      .hero { grid-template-columns:minmax(0,1fr); }
+      .hero-note { display:none; }
+    }
+    @media (max-width:560px) {
+      .shell { width:calc(100% - 28px); }
+      .topbar { min-height:64px; }
+      .brand-tag, .status-pill { display:none; }
+      .lang-btn { padding:6px 7px; font-size:.69rem; }
+      .hero { padding:34px 0 22px; }
+      .workspace, .main-column, .side-column { gap:13px; }
+      .side-column { grid-template-columns:minmax(0,1fr); }
+      .panel-head { padding:16px 15px 13px; }
+      .panel-body { padding:16px 15px; }
+      .result-inner { padding:16px 15px 18px; }
+      .form-row { grid-template-columns:minmax(0,1fr); }
+      .form-row > .btn { width:100%; }
+      .result-grid { grid-template-columns:minmax(0,1fr); }
+      .result-top { flex-wrap:wrap; }
+      .cost-head { align-items:flex-start; flex-direction:column; gap:2px; }
+      footer { flex-direction:column; }
+      footer .links { justify-content:flex-start; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ustaad AI home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3.8 17.2a2.1 2.1 0 0 0 3 3l4.5-4.5a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.7 3.8 1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">ustaad<span style="color:var(--amber)">.ai</span></span><br><span class="brand-tag" data-i18n="brandTag">Field-ready knowledge. Fair work.</span></span>
+      </a>
+      <div class="top-actions">
+        <div class="status-pill"><span class="pulse"></span><span data-i18n="localMode">Runs on this device</span></div>
+        <nav class="lang-switch" aria-label="Choose language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span aria-hidden="true">✳</span><span data-i18n="eyebrow">Your work. Your next step.</span></div>
+          <h1 data-i18n-html="heroTitle">A field mentor<br>in your <span>pocket.</span></h1>
+          <p data-i18n="heroCopy">Get practical troubleshooting guidance, a fair customer quote, and a profile that helps local customers find you.</p>
+        </div>
+        <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="heroNote">Private by default · No API key · No account</span></div>
+      </section>
+      <div class="workspace">
+        <div class="main-column">
+          <section class="panel" aria-labelledby="mentorHeading">
+            <div class="panel-head">
+              <div class="panel-title-wrap"><p class="section-label" data-i18n="mentorLabel">01 / Ustaad mentor</p><h2 id="mentorHeading" data-i18n="mentorTitle">Talk through the job</h2></div>
+              <span class="head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            </div>
+            <div class="panel-body">
+              <div class="form-row"><div><label class="field-label" for="tradeSelect" data-i18n="tradeLabel">Choose your trade</label><select class="trade-select" id="tradeSelect"><option value="electrician">Electrician</option><option value="plumber">Plumber</option><option value="ac">AC &amp; Appliance Technician</option><option value="carpenter">Carpenter</option></select></div></div>
+              <p class="scenario-label" data-i18n="scenarioLabel">Or start with a field scenario</p>
+              <div class="scenario-list" id="scenarioList" aria-label="Suggested scenarios"></div>
+              <div style="margin-top:18px"><label class="field-label" for="questionInput" data-i18n="questionLabel">What are you seeing on site?</label><textarea class="text-area" id="questionInput" data-i18n-placeholder="questionPlaceholder" placeholder="Describe the issue, job, or quote you need help with…"></textarea></div>
+              <div class="actions">
+                <button type="button" class="btn btn-primary" id="diagnoseBtn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="getGuidance">Get field guidance</span></button>
+                <button type="button" class="btn btn-secondary mic-btn" id="micBtn" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-i18n="speak">Speak</span></button>
+                <button type="button" class="btn btn-quiet" id="readAloudBtn" hidden><span data-i18n="readAloud">Read answer aloud</span></button>
+              </div>
+              <p class="hint" id="voiceHint" data-i18n="voiceHint">Voice input uses your browser’s speech recognition, if available.</p>
+              <div class="notice" data-i18n="safetyNotice">Safety first: these are general learning prompts, not a substitute for site inspection, applicable codes, or a qualified supervisor.</div>
+            </div>
+            <section class="result" id="result" aria-live="polite" aria-labelledby="resultTitle"><div class="result-inner" id="resultInner"></div></section>
+          </section>
+        </div>
+        <aside class="side-column">
+          <section class="panel side-panel" aria-labelledby="profileHeading">
+            <div class="panel-head"><div class="panel-title-wrap"><p class="section-label" data-i18n="profileLabel">02 / Your profile</p><h2 id="profileHeading" data-i18n="profileTitle">Your local work card</h2></div><span class="head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.3" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.5-3.1 3.2-5 7-5s6.5 1.9 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+            <div class="panel-body">
+              <div class="profile-preview"><div class="avatar" id="avatarInitial">U</div><div class="profile-info"><p class="profile-name" id="previewName">Your name</p><p class="profile-meta"><span id="previewSkill">Electrician</span> · <span id="previewLocality">Hyderabad</span></p></div><span class="verified" title="Profile saved on this device"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="saved">Saved</span></span></div>
+              <div class="profile-rate"><span data-i18n="visitRate">Starting visit rate</span><strong id="previewRate">₹500</strong></div>
+              <div class="divider"></div>
+              <form class="profile-form" id="profileForm">
+                <div><label class="field-label" for="workerName" data-i18n="nameLabel">Name</label><input class="text-input" id="workerName" maxlength="40" autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="How customers know you"></div>
+                <div class="field-pair"><div><label class="field-label" for="profileTrade" data-i18n="skillLabel">Skill badge</label><select class="trade-select" id="profileTrade"><option value="electrician">Electrician</option><option value="plumber">Plumber</option><option value="ac">AC &amp; Appliance Technician</option><option value="carpenter">Carpenter</option></select></div><div><label class="field-label" for="workerRate" data-i18n="rateLabel">Visit rate (₹)</label><input class="text-input" id="workerRate" type="number" min="100" max="50000" step="50" inputmode="numeric"></div></div>
+                <div><label class="field-label" for="workerLocality" data-i18n="localityLabel">Locality / city</label><input class="text-input" id="workerLocality" maxlength="50" autocomplete="address-level2" data-i18n-placeholder="localityPlaceholder" placeholder="e.g. Kukatpally, Hyderabad"></div>
+                <button type="submit" class="btn btn-secondary" style="width:100%"><span data-i18n="saveProfile">Update work card</span></button>
+                <p class="save-note" id="saveNote" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+          <section class="panel side-panel" aria-labelledby="queueHeading">
+            <div class="panel-head"><div class="panel-title-wrap"><p class="section-label" data-i18n="queueLabel">03 / Customer discovery</p><h2 class="queue-head" id="queueHeading"><span data-i18n="queueTitle">Booking queue</span><span class="count-badge" id="leadCount">0</span></h2></div><span class="head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11m-11 5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+            <div class="panel-body"><button type="button" class="btn btn-primary" id="addLeadBtn" style="width:100%"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="simulateLead">Simulate a customer request</span></button><div class="divider"></div><div class="queue-list" id="queueList"></div><p class="queue-footer" data-i18n="queueFoot">Demo leads are stored only in this browser. No real booking is sent.</p></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer><p data-i18n="footerNote">Built for the people who keep things working.</p><div class="links"><a href="https://ai.studio/apps/00eb7abe-72a3-4bd0-bbd8-8eb22f7f7dc0" target="_blank" rel="noopener noreferrer" data-i18n="geminiLink">Full Gemini-powered build</a><a href="https://github.com/starrock7205-pixel/ustaad-ai" target="_blank" rel="noopener noreferrer" data-i18n="githubLink">Open-source on GitHub ↗</a></div></footer>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const translations = {
+        en: {
+          brandTag:"Field-ready knowledge. Fair work.",localMode:"Runs on this device",eyebrow:"Your work. Your next step.",
+          heroTitle:'A field mentor<br>in your <span>pocket.</span>',heroCopy:"Get practical troubleshooting guidance, a fair customer quote, and a profile that helps local customers find you.",
+          heroNote:"Private by default · No API key · No account",mentorLabel:"01 / Ustaad mentor",mentorTitle:"Talk through the job",
+          tradeLabel:"Choose your trade",scenarioLabel:"Or start with a field scenario",questionLabel:"What are you seeing on site?",
+          questionPlaceholder:"Describe the issue, job, or quote you need help with…",getGuidance:"Get field guidance",speak:"Speak",
+          voiceHint:"Voice input uses your browser’s speech recognition, if available.",safetyNotice:"Safety first: these are general learning prompts, not a substitute for site inspection, applicable codes, or a qualified supervisor.",
+          readAloud:"Read answer aloud",profileLabel:"02 / Your profile",profileTitle:"Your local work card",saved:"Saved",visitRate:"Starting visit rate",
+          nameLabel:"Name",namePlaceholder:"How customers know you",skillLabel:"Skill badge",rateLabel:"Visit rate (₹)",
+          localityLabel:"Locality / city",localityPlaceholder:"e.g. Kukatpally, Hyderabad",saveProfile:"Update work card",profileSaved:"Work card updated on this device.",
+          queueLabel:"03 / Customer discovery",queueTitle:"Booking queue",simulateLead:"Simulate a customer request",queueFoot:"Demo leads are stored only in this browser. No real booking is sent.",
+          footerNote:"Built for the people who keep things working.",geminiLink:"Full Gemini-powered build",githubLink:"Open-source on GitHub ↗",
+          skillElectrician:"Electrician",skillPlumber:"Plumber",skillAc:"AC & Appliance Technician",skillCarpenter:"Carpenter",
+          listening:"Listening… speak now",micUnavailable:"Speech recognition is not available in this browser. You can type your question instead.",
+          micError:"Could not start voice input. Check microphone permission, then try again.",inputRequired:"Describe the job or choose a scenario first.",
+          diagnosisLabel:"FIELD NOTES / RULE-BASED GUIDE",scenarioChosen:"Scenario selected",resultHeading:"Field guidance",toolsHeading:"Useful tools",
+          checksHeading:"Step-by-step checks",quoteHeading:"Transparent visit estimate",estimateNote:"Indicative estimate · confirm parts and scope with the customer",
+          laborLine:"Service / visit fee",materialsLine:"Typical consumables / parts",totalLine:"Estimated total",safetyFooter:"Stop and refer to a qualified professional if the situation is unsafe, unclear, or outside your training.",
+          readUnsupported:"Speech output is not available in this browser.",customerTitle:"Customer request",customerRequest:"New service enquiry",
+          from:"From",accept:"Mark accepted",accepted:"Accepted",remove:"Remove",rateRange:"Starting at",scenarioIntro:"Based on your description, start with these checks. Confirm the exact model and site conditions before quoting.",
+          genericExplain:"Work methodically, isolate the relevant system where safe, verify the cause before replacing parts, and explain findings to the customer before proceeding.",
+          quoteDisclaimer:"Estimate only. Final pricing depends on site access, diagnosis, parts brand, and agreed scope.",
+          scenarioElectric1:"MCB tripping under inverter load",scenarioElectric2:"Socket sparking or overheating",scenarioElectric3:"New light installation quote",
+          scenarioPlumber1:"Concealed CPVC pipe leak pressure test",scenarioPlumber2:"Low water pressure at one tap",scenarioPlumber3:"Bathroom tap replacement quote",
+          scenarioAc1:"1.5-ton split AC gas refill in Hyderabad",scenarioAc2:"AC not cooling; outdoor unit runs",scenarioAc3:"AC seasonal service quote",
+          scenarioCarpenter1:"Wardrobe door hinge alignment",scenarioCarpenter2:"Wall shelf fixing on masonry",scenarioCarpenter3:"Measure and quote for a study desk",
+          explanationElectric1:"Repeated tripping can point to overload, a faulty appliance, leakage, wiring damage, or an unsuitable protective device. An inverter does not make a circuit safe to work on.",
+          explanationElectric2:"Heat or arcing at a socket may indicate a loose connection, damaged outlet, or excess load. Keep people away and isolate the circuit if safe to do so.",
+          explanationElectric3:"A clear quote should state the number of points, cable and fitting quality, access conditions, testing, and whether making-good is included.",
+          explanationPlumber1:"A pressure test helps narrow down a concealed leak. Use the system’s specified test pressure and method; avoid exceeding the pipe manufacturer’s limits.",
+          explanationPlumber2:"If only one tap is affected, a blocked aerator or local valve is more likely than a building-wide supply problem. Check without forcing old fittings.",
+          explanationPlumber3:"Confirm tap type, connection size, shut-off access, and condition of existing threads before giving a fixed replacement price.",
+          explanationAc1:"A low refrigerant reading can be caused by a leak. Check the system condition and look for the cause before discussing refrigerant charging; do not treat a top-up as a repair.",
+          explanationAc2:"Poor cooling can result from airflow restriction, dirty coils, sensor issues, or a refrigerant problem. Check basic airflow and operating conditions before opening the refrigerant circuit.",
+          explanationAc3:"Agree whether the service includes filters, indoor/outdoor coil cleaning, drain check, electrical inspection, and any repair work.",
+          explanationCarpenter1:"Hinge adjustment often resolves a door that rubs or sits unevenly. Check cabinet alignment, hinge screws, and door clearance before replacing hardware.",
+          explanationCarpenter2:"Safe fixing depends on wall material, load, anchor type, and hidden services. Verify the substrate and check for wiring or pipes before drilling.",
+          explanationCarpenter3:"Record finished dimensions, board type and thickness, edge finish, hardware, delivery, and installation so the customer can compare like for like.",
+          stepIsolation:"Make the area safe first. Isolate the relevant supply only if you are trained and can verify isolation with a suitable tester.",
+          stepInspect:"Ask what changed, inspect the affected area, and note the make/model and visible condition before dismantling anything.",
+          stepTest:"Use an appropriate test method and rated tools. Compare readings with the equipment or material specifications.",
+          stepCause:"Check likely causes one at a time; do not bypass protective devices or conceal a fault to make the system run.",
+          stepExplain:"Explain the finding, options, parts, and price to the customer. Get approval before repair, then test and record the result.",
+          stepPlumb1:"Locate the isolation valve and check the visible joints and fixtures. Confirm no other outlets are drawing water.",
+          stepPlumb2:"Test the line using the pipe system’s approved method and pressure. Watch for pressure loss and inspect accessible joints for moisture.",
+          stepPlumb3:"Mark the test result and suspected area. If the route is unclear, stop before opening walls and arrange further investigation.",
+          stepAc1:"Confirm model, operating symptoms, filter condition, airflow, and service history. Protect the work area and follow the manufacturer’s procedure.",
+          stepAc2:"Inspect electrical supply and accessible coils/drain safely. Record operating conditions before considering work on the sealed circuit.",
+          stepAc3:"Only a trained technician should handle refrigerant. Use suitable recovery and leak-check procedures; never vent refrigerant.",
+          stepCarp1:"Check door clearance, cabinet level, and the hinge mounting screws. Support the door while adjusting or removing any hardware.",
+          stepCarp2:"Confirm wall type and intended load; scan for hidden services. Select a fixing rated for the actual substrate and load.",
+          stepCarp3:"Measure twice, confirm the finished size and access route, and write down materials, finish, delivery, and installation scope.",
+          toolElectric:"Voltage tester",toolMultimeter:"Multimeter",toolInsulated:"Insulated tools",toolPpe:"Appropriate PPE",toolClamp:"Clamp meter",
+          toolPressure:"Pressure gauge / test pump",toolWrench:"Adjustable wrench",toolTorch:"Torch",toolTape:"Measuring tape",toolLeak:"Leak detection solution",
+          toolManifold:"Manufacturer-approved gauges",toolThermometer:"Thermometer",toolVacuum:"Vacuum pump (if required)",toolBrush:"Soft coil brush",
+          toolDriver:"Screwdriver set",toolLevel:"Spirit level",toolDrill:"Suitable drill & bits",toolAnchor:"Rated anchors",toolSquare:"Try square",
+          lead1:"A nearby customer needs help with a repair.",lead2:"A customer is looking for a site visit and estimate.",lead3:"A local customer has requested a maintenance check.",
+          leadArea:"Locality",noName:"Ustaad",emptyQueue:"No requests yet. Try a demo customer request."
+        },
+        te: {
+          brandTag:"పని ప్రదేశానికి ఉపయోగపడే జ్ఞానం. న్యాయమైన పని.",localMode:"ఈ పరికరంలోనే పనిచేస్తుంది",eyebrow:"మీ పని. మీ తదుపరి అడుగు.",
+          heroTitle:'మీ జేబులో<br>పని నైపుణ్య <span>మార్గదర్శి.</span>',heroCopy:"పని సమస్యలకు ఉపయోగకరమైన సూచనలు, సరైన కస్టమర్ అంచనా, మరియు స్థానిక కస్టమర్లు మిమ్మల్ని కనుగొనే ప్రొఫైల్ పొందండి.",
+          heroNote:"మీ పరికరంలోనే · API కీ అవసరం లేదు · ఖాతా అవసరం లేదు",mentorLabel:"01 / ఉస్తాద్ మార్గదర్శి",mentorTitle:"పని గురించి చెప్పండి",
+          tradeLabel:"మీ వృత్తిని ఎంచుకోండి",scenarioLabel:"లేదా ఒక పని ఉదాహరణతో ప్రారంభించండి",questionLabel:"పని ప్రదేశంలో ఏమి కనిపిస్తోంది?",
+          questionPlaceholder:"సమస్య, పని లేదా అంచనా గురించి వివరించండి…",getGuidance:"పని సూచనలు పొందండి",speak:"మాట్లాడండి",
+          voiceHint:"అందుబాటులో ఉంటే, వాయిస్ ఇన్‌పుట్ మీ బ్రౌజర్ స్పీచ్ గుర్తింపును ఉపయోగిస్తుంది.",safetyNotice:"ముందు భద్రత: ఇవి సాధారణ అభ్యాస సూచనలు మాత్రమే. స్థల తనిఖీ, వర్తించే నియమాలు లేదా అర్హత కలిగిన పర్యవేక్షణకు ఇవి ప్రత్యామ్నాయం కావు.",
+          readAloud:"సమాధానాన్ని వినండి",profileLabel:"02 / మీ ప్రొఫైల్",profileTitle:"మీ స్థానిక పని కార్డు",saved:"సేవ్ అయింది",visitRate:"ప్రారంభ సందర్శన ధర",
+          nameLabel:"పేరు",namePlaceholder:"కస్టమర్లు మిమ్మల్ని ఏ పేరుతో గుర్తిస్తారు",skillLabel:"నైపుణ్య బ్యాడ్జ్",rateLabel:"సందర్శన ధర (₹)",
+          localityLabel:"ప్రాంతం / నగరం",localityPlaceholder:"ఉదా. కూకట్‌పల్లి, హైదరాబాద్",saveProfile:"పని కార్డు నవీకరించండి",profileSaved:"ఈ పరికరంలో పని కార్డు నవీకరించబడింది.",
+          queueLabel:"03 / కస్టమర్ పరిచయాలు",queueTitle:"బుకింగ్ క్యూ",simulateLead:"కస్టమర్ అభ్యర్థనను చూపించండి",queueFoot:"డెమో అభ్యర్థనలు ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతాయి. నిజమైన బుకింగ్ పంపబడదు.",
+          footerNote:"ప్రతిదీ సక్రమంగా నడిపించే నైపుణ్య కార్మికుల కోసం.",geminiLink:"పూర్తి Gemini ఆధారిత వెర్షన్",githubLink:"GitHub ఓపెన్ సోర్స్ ↗",
+          skillElectrician:"ఎలక్ట్రీషియన్",skillPlumber:"ప్లంబర్",skillAc:"AC & ఉపకరణాల టెక్నీషియన్",skillCarpenter:"కార్పెంటర్",
+          listening:"వింటోంది… ఇప్పుడు మాట్లాడండి",micUnavailable:"ఈ బ్రౌజర్‌లో స్పీచ్ గుర్తింపు అందుబాటులో లేదు. మీ ప్రశ్నను టైప్ చేయండి.",micError:"వాయిస్ ఇన్‌పుట్ ప్రారంభం కాలేదు. మైక్రోఫోన్ అనుమతిని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+          inputRequired:"ముందుగా పని వివరించండి లేదా ఒక ఉదాహరణను ఎంచుకోండి.",diagnosisLabel:"పని గమనికలు / నియమాల ఆధారిత మార్గదర్శి",scenarioChosen:"ఎంచుకున్న ఉదాహరణ",
+          resultHeading:"పని సూచనలు",toolsHeading:"ఉపయోగకరమైన పనిముట్లు",checksHeading:"దశలవారీ తనిఖీలు",quoteHeading:"సందర్శన అంచనా వివరాలు",estimateNote:"సూచనాత్మక అంచనా · భాగాలు, పని పరిధిని కస్టమర్‌తో నిర్ధారించండి",
+          laborLine:"సేవ / సందర్శన రుసుము",materialsLine:"సాధారణ వినియోగ వస్తువులు / భాగాలు",totalLine:"అంచనా మొత్తం",safetyFooter:"పరిస్థితి ప్రమాదకరంగా లేదా స్పష్టంగా లేకపోతే, లేదా మీ శిక్షణకు మించి ఉంటే ఆపి అర్హత కలిగిన నిపుణుడిని సంప్రదించండి.",
+          readUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ అవుట్‌పుట్ అందుబాటులో లేదు.",customerTitle:"కస్టమర్ అభ్యర్థన",customerRequest:"కొత్త సేవా విచారణ",from:"నుండి",accept:"అంగీకరించినట్టు గుర్తించండి",accepted:"అంగీకరించబడింది",remove:"తొలగించండి",rateRange:"ప్రారంభ ధర",
+          scenarioIntro:"మీ వివరణ ఆధారంగా ఈ తనిఖీలతో ప్రారంభించండి. ధర చెప్పే ముందు ఖచ్చితమైన మోడల్, స్థల పరిస్థితులను నిర్ధారించండి.",
+          genericExplain:"పద్ధతిగా పని చేయండి. సురక్షితమైతే సంబంధిత వ్యవస్థను వేరుచేసి, భాగాలను మార్చే ముందు కారణాన్ని నిర్ధారించండి. ముందుకు వెళ్లే ముందు కస్టమర్‌కు వివరించండి.",
+          quoteDisclaimer:"ఇది అంచనా మాత్రమే. తుది ధర స్థలానికి చేరుకోవడం, సమస్య నిర్ధారణ, భాగాల బ్రాండ్, అంగీకరించిన పనిపై ఆధారపడి ఉంటుంది.",
+          scenarioElectric1:"ఇన్వర్టర్ లోడ్‌లో MCB ట్రిప్ అవుతోంది",scenarioElectric2:"సాకెట్‌లో స్పార్క్ లేదా వేడి",scenarioElectric3:"కొత్త లైట్ అమరిక అంచనా",
+          scenarioPlumber1:"దాచిన CPVC పైప్ లీక్ ప్రెషర్ టెస్ట్",scenarioPlumber2:"ఒక ట్యాప్‌లో నీటి ఒత్తిడి తక్కువ",scenarioPlumber3:"బాత్‌రూమ్ ట్యాప్ మార్పు అంచనా",
+          scenarioAc1:"హైదరాబాద్‌లో 1.5-టన్ స్ప్లిట్ AC గ్యాస్ రీఫిల్",scenarioAc2:"AC చల్లబరచడం లేదు; అవుట్‌డోర్ యూనిట్ నడుస్తోంది",scenarioAc3:"AC సీజనల్ సర్వీస్ అంచనా",
+          scenarioCarpenter1:"వార్డ్‌రోబ్ తలుపు హింజ్ సర్దుబాటు",scenarioCarpenter2:"గోడపై షెల్ఫ్ అమరిక",scenarioCarpenter3:"స్టడీ డెస్క్ కొలత, అంచనా",
+          explanationElectric1:"మళ్లీ మళ్లీ ట్రిప్ అవడం ఓవర్‌లోడ్, పాడైన ఉపకరణం, లీకేజ్, వైరింగ్ నష్టం లేదా సరిపోని రక్షణ పరికరం వల్ల కావచ్చు. ఇన్వర్టర్ ఉన్నా పని సురక్షితం అవదు.",
+          explanationElectric2:"సాకెట్ వేడెక్కడం లేదా స్పార్క్ రావడం వదులైన కనెక్షన్, పాడైన అవుట్‌లెట్ లేదా అధిక లోడ్‌ను సూచించవచ్చు. సురక్షితమైతే సర్క్యూట్‌ను వేరుచేసి, ఇతరులను దూరంగా ఉంచండి.",
+          explanationElectric3:"స్పష్టమైన అంచనాలో పాయింట్ల సంఖ్య, కేబుల్/ఫిట్టింగ్ నాణ్యత, చేరుకునే పరిస్థితి, పరీక్షలు, మరమ్మతు చేర్చారా అనే వివరాలు ఉండాలి.",
+          explanationPlumber1:"ప్రెషర్ టెస్ట్ దాచిన లీక్‌ను గుర్తించడంలో సహాయపడుతుంది. వ్యవస్థకు సూచించిన పద్ధతి, ఒత్తిడిని పాటించండి; పైప్ తయారీదారు పరిమితిని మించవద్దు.",
+          explanationPlumber2:"ఒక ట్యాప్‌కే సమస్య ఉంటే, బిల్డింగ్ సరఫరా సమస్యకంటే ఏరేటర్ లేదా స్థానిక వాల్వ్‌లో అడ్డంకి ఉండే అవకాశం ఎక్కువ. పాత ఫిట్టింగ్‌లను బలవంతంగా తిప్పవద్దు.",
+          explanationPlumber3:"స్థిర ధర చెప్పే ముందు ట్యాప్ రకం, కనెక్షన్ పరిమాణం, వాల్వ్ చేరువ, పాత థ్రెడ్ స్థితి నిర్ధారించండి.",
+          explanationAc1:"తక్కువ రిఫ్రిజరెంట్ రీడింగ్‌కు లీక్ కారణం కావచ్చు. గ్యాస్ నింపే ముందు వ్యవస్థను తనిఖీ చేసి కారణాన్ని వెతకండి; కేవలం టాప్-అప్‌ను మరమ్మతుగా పరిగణించవద్దు.",
+          explanationAc2:"చల్లదనం తగ్గడానికి గాలి ప్రవాహం, కాయిల్స్, సెన్సర్ లేదా రిఫ్రిజరెంట్ సమస్య కారణమవచ్చు. సీల్డ్ సర్క్యూట్ తెరవకముందు ప్రాథమిక తనిఖీలు చేయండి.",
+          explanationAc3:"ఫిల్టర్లు, కాయిల్ శుభ్రపరచడం, డ్రెయిన్, ఎలక్ట్రికల్ తనిఖీ, మరమ్మతులు సేవలో భాగమా అని ముందే అంగీకరించండి.",
+          explanationCarpenter1:"తలుపు రుద్దుకోవడం లేదా వాలుగా ఉండటం హింజ్ సర్దుబాటుతో సరిచేయవచ్చు. హార్డ్‌వేర్ మార్చే ముందు క్యాబినెట్ సమతుల్యత, స్క్రూలు, గ్యాప్ చూడండి.",
+          explanationCarpenter2:"సురక్షిత అమరిక గోడ పదార్థం, బరువు, యాంకర్ రకం, దాగిన సర్వీసులపై ఆధారపడి ఉంటుంది. డ్రిల్‌కు ముందు తనిఖీ చేయండి.",
+          explanationCarpenter3:"పూర్తి కొలతలు, బోర్డు రకం/మందం, ఎడ్జ్ ఫినిష్, హార్డ్‌వేర్, డెలివరీ, అమరిక వివరాలు రాయండి.",
+          stepIsolation:"ముందుగా ప్రాంతాన్ని సురక్షితం చేయండి. శిక్షణ ఉండి, సరైన టెస్టర్‌తో వేరుచేసినట్టు నిర్ధారించగలిగితేనే సంబంధిత సరఫరాను ఆపండి.",
+          stepInspect:"ఏ మార్పు జరిగిందో అడగండి. ఏదైనా విడదీయడానికి ముందు ప్రభావిత ప్రాంతం, మేక్/మోడల్, కనిపించే స్థితిని గమనించండి.",
+          stepTest:"సరైన పరీక్షా పద్ధతి, రేటింగ్ కలిగిన పనిముట్లు వాడండి. రీడింగ్‌లను పరికరం లేదా పదార్థం స్పెసిఫికేషన్‌తో పోల్చండి.",
+          stepCause:"సంభావ్య కారణాలను ఒక్కొక్కటిగా తనిఖీ చేయండి. రక్షణ పరికరాలను బైపాస్ చేయవద్దు, లోపాన్ని దాచవద్దు.",
+          stepExplain:"కారణం, ఎంపికలు, భాగాలు, ధరను కస్టమర్‌కు వివరించండి. అనుమతి తర్వాతే మరమ్మతు చేసి, పరీక్ష ఫలితాన్ని నమోదు చేయండి.",
+          stepPlumb1:"ఐసోలేషన్ వాల్వ్ గుర్తించి, కనిపించే జాయింట్లు, ఫిక్చర్లు చూడండి. ఇతర అవుట్‌లెట్లలో నీరు వాడటం లేదని నిర్ధారించండి.",
+          stepPlumb2:"పైప్ వ్యవస్థ ఆమోదించిన పద్ధతి, ఒత్తిడితో పరీక్షించండి. ఒత్తిడి తగ్గుదల, తేమ ఉన్న జాయింట్లను గమనించండి.",
+          stepPlumb3:"పరీక్ష ఫలితం, అనుమానిత ప్రాంతాన్ని నమోదు చేయండి. పైప్ మార్గం స్పష్టంగా లేకపోతే గోడ తెరవకుండా తదుపరి తనిఖీ ఏర్పాటు చేయండి.",
+          stepAc1:"మోడల్, సమస్య, ఫిల్టర్, గాలి ప్రవాహం, సర్వీస్ చరిత్ర నిర్ధారించండి. పని ప్రాంతాన్ని రక్షించి తయారీదారు విధానం పాటించండి.",
+          stepAc2:"ఎలక్ట్రికల్ సరఫరా, చేరుకోగల కాయిల్స్/డ్రెయిన్ సురక్షితంగా తనిఖీ చేయండి. సీల్డ్ సర్క్యూట్ పని ముందు పరిస్థితులను నమోదు చేయండి.",
+          stepAc3:"శిక్షణ పొందిన టెక్నీషియన్ మాత్రమే రిఫ్రిజరెంట్ పని చేయాలి. సరైన రికవరీ, లీక్ తనిఖీ విధానాలు వాడండి; గ్యాస్‌ను వదలవద్దు.",
+          stepCarp1:"తలుపు గ్యాప్, క్యాబినెట్ లెవెల్, హింజ్ స్క్రూలు తనిఖీ చేయండి. హార్డ్‌వేర్ సర్దేటప్పుడు తలుపుకు మద్దతు ఇవ్వండి.",
+          stepCarp2:"గోడ రకం, బరువు నిర్ధారించండి; దాగిన సర్వీసులు చూడండి. నిజమైన బరువు, ఉపరితలానికి సరిపోయే ఫిక్సింగ్ ఎంచుకోండి.",
+          stepCarp3:"రెండుసార్లు కొలిచి, తుది పరిమాణం, తీసుకెళ్లే మార్గం నిర్ధారించండి. పదార్థం, ఫినిష్, డెలివరీ, పనిని రాయండి.",
+          toolElectric:"వోల్టేజ్ టెస్టర్",toolMultimeter:"మల్టీమీటర్",toolInsulated:"ఇన్సులేటెడ్ పనిముట్లు",toolPpe:"తగిన PPE",toolClamp:"క్లాంప్ మీటర్",
+          toolPressure:"ప్రెషర్ గేజ్ / టెస్ట్ పంప్",toolWrench:"అడ్జస్టబుల్ రెంచ్",toolTorch:"టార్చ్",toolTape:"కొలత టేప్",toolLeak:"లీక్ గుర్తింపు ద్రావణం",
+          toolManifold:"తయారీదారు సూచించిన గేజ్‌లు",toolThermometer:"థర్మామీటర్",toolVacuum:"వాక్యూమ్ పంప్ (అవసరమైతే)",toolBrush:"మృదువైన కాయిల్ బ్రష్",
+          toolDriver:"స్క్రూడ్రైవర్ సెట్",toolLevel:"స్పిరిట్ లెవెల్",toolDrill:"తగిన డ్రిల్, బిట్లు",toolAnchor:"రేటింగ్ ఉన్న యాంకర్లు",toolSquare:"ట్రై స్క్వేర్",
+          lead1:"దగ్గరలోని కస్టమర్‌కు మరమ్మతు సహాయం కావాలి.",lead2:"కస్టమర్ స్థల సందర్శన, అంచనా కోరుతున్నారు.",lead3:"స్థానిక కస్టమర్ నిర్వహణ తనిఖీ కోరారు.",leadArea:"ప్రాంతం",noName:"ఉస్తాద్",emptyQueue:"ఇంకా అభ్యర్థనలు లేవు. డెమో కస్టమర్ అభ్యర్థనను ప్రయత్నించండి."
+        },
+        hi: {
+          brandTag:"काम की जगह के लिए हुनर। उचित मेहनताना।",localMode:"इसी डिवाइस पर चलता है",eyebrow:"आपका काम। आपका अगला कदम।",
+          heroTitle:'आपकी जेब में<br>काम का <span>मार्गदर्शक।</span>',heroCopy:"काम की समस्या के लिए उपयोगी मार्गदर्शन, ग्राहक को उचित अनुमान और ऐसा प्रोफ़ाइल पाएँ जिससे आसपास के ग्राहक आपको खोज सकें।",
+          heroNote:"डिफ़ॉल्ट रूप से निजी · API key नहीं · अकाउंट नहीं",mentorLabel:"01 / उस्ताद मार्गदर्शक",mentorTitle:"काम के बारे में बताइए",
+          tradeLabel:"अपना काम चुनें",scenarioLabel:"या किसी काम के उदाहरण से शुरू करें",questionLabel:"साइट पर क्या समस्या दिख रही है?",
+          questionPlaceholder:"समस्या, काम या अनुमान के बारे में बताएँ…",getGuidance:"काम की सलाह पाएँ",speak:"बोलें",
+          voiceHint:"उपलब्ध होने पर आवाज़ इनपुट आपके ब्राउज़र की स्पीच पहचान सुविधा इस्तेमाल करता है।",safetyNotice:"पहले सुरक्षा: ये सामान्य सीखने के सुझाव हैं, साइट निरीक्षण, लागू नियमों या योग्य पर्यवेक्षक का विकल्प नहीं।",
+          readAloud:"जवाब सुनें",profileLabel:"02 / आपका प्रोफ़ाइल",profileTitle:"आपका स्थानीय काम कार्ड",saved:"सेव है",visitRate:"शुरुआती विज़िट शुल्क",
+          nameLabel:"नाम",namePlaceholder:"ग्राहक आपको किस नाम से जानें",skillLabel:"कौशल बैज",rateLabel:"विज़िट शुल्क (₹)",
+          localityLabel:"इलाका / शहर",localityPlaceholder:"जैसे कुकटपल्ली, हैदराबाद",saveProfile:"काम कार्ड अपडेट करें",profileSaved:"काम कार्ड इसी डिवाइस पर अपडेट हुआ।",
+          queueLabel:"03 / ग्राहक संपर्क",queueTitle:"बुकिंग कतार",simulateLead:"ग्राहक की डेमो रिक्वेस्ट बनाएँ",queueFoot:"डेमो रिक्वेस्ट केवल इस ब्राउज़र में सेव होती हैं। कोई असली बुकिंग नहीं भेजी जाती।",
+          footerNote:"उन हुनरमंद लोगों के लिए जो चीज़ों को चालू रखते हैं।",geminiLink:"पूरा Gemini-संचालित संस्करण",githubLink:"GitHub पर ओपन सोर्स ↗",
+          skillElectrician:"इलेक्ट्रिशियन",skillPlumber:"प्लंबर",skillAc:"AC और उपकरण तकनीशियन",skillCarpenter:"बढ़ई",
+          listening:"सुन रहा है… अब बोलें",micUnavailable:"इस ब्राउज़र में स्पीच पहचान उपलब्ध नहीं है। आप सवाल टाइप कर सकते हैं।",micError:"आवाज़ इनपुट शुरू नहीं हुआ। माइक्रोफ़ोन अनुमति जाँचकर फिर कोशिश करें।",
+          inputRequired:"पहले काम बताएँ या कोई उदाहरण चुनें।",diagnosisLabel:"काम के नोट्स / नियम-आधारित मार्गदर्शन",scenarioChosen:"चुना हुआ उदाहरण",
+          resultHeading:"काम का मार्गदर्शन",toolsHeading:"काम के उपयोगी औज़ार",checksHeading:"चरण-दर-चरण जाँच",quoteHeading:"पारदर्शी विज़िट अनुमान",
+          estimateNote:"संकेतात्मक अनुमान · पुर्ज़े और काम ग्राहक से पक्का करें",laborLine:"सर्विस / विज़िट शुल्क",materialsLine:"आम सामग्री / पुर्ज़े",totalLine:"कुल अनुमान",
+          safetyFooter:"स्थिति असुरक्षित, अस्पष्ट या आपके प्रशिक्षण से बाहर हो तो रुकें और योग्य विशेषज्ञ को बुलाएँ।",readUnsupported:"इस ब्राउज़र में आवाज़ आउटपुट उपलब्ध नहीं है।",
+          customerTitle:"ग्राहक की रिक्वेस्ट",customerRequest:"नई सर्विस पूछताछ",from:"की ओर से",accept:"स्वीकृत के रूप में चिह्नित करें",accepted:"स्वीकृत",remove:"हटाएँ",rateRange:"शुरुआती शुल्क",
+          scenarioIntro:"आपके विवरण के आधार पर इन जाँचों से शुरू करें। कीमत बताने से पहले सटीक मॉडल और साइट की स्थिति पक्की करें।",
+          genericExplain:"तरीके से काम करें। सुरक्षित हो तो संबंधित सिस्टम को अलग करें, पुर्ज़े बदलने से पहले कारण जाँचें और आगे बढ़ने से पहले ग्राहक को समझाएँ।",
+          quoteDisclaimer:"यह केवल अनुमान है। अंतिम कीमत साइट तक पहुँच, जाँच, पुर्ज़े के ब्रांड और तय काम पर निर्भर करती है।",
+          scenarioElectric1:"इन्वर्टर लोड पर MCB ट्रिप हो रहा है",scenarioElectric2:"सॉकेट से चिंगारी या गर्मी",scenarioElectric3:"नई लाइट लगाने का अनुमान",
+          scenarioPlumber1:"छिपे CPVC पाइप का प्रेशर टेस्ट",scenarioPlumber2:"एक नल में पानी का दबाव कम",scenarioPlumber3:"बाथरूम नल बदलने का अनुमान",
+          scenarioAc1:"हैदराबाद में 1.5-टन स्प्लिट AC गैस रिफिल",scenarioAc2:"AC ठंडा नहीं कर रहा; आउटडोर यूनिट चलती है",scenarioAc3:"AC मौसमी सर्विस का अनुमान",
+          scenarioCarpenter1:"अलमारी के दरवाज़े का हिंज ठीक करना",scenarioCarpenter2:"दीवार पर शेल्फ लगाना",scenarioCarpenter3:"स्टडी डेस्क का माप और अनुमान",
+          explanationElectric1:"बार-बार ट्रिप होने की वजह ओवरलोड, खराब उपकरण, लीकेज, वायरिंग का नुकसान या गलत सुरक्षा उपकरण हो सकता है। इन्वर्टर होने से काम सुरक्षित नहीं हो जाता।",
+          explanationElectric2:"सॉकेट की गर्मी या चिंगारी ढीले कनेक्शन, खराब सॉकेट या अधिक लोड का संकेत हो सकती है। लोगों को दूर रखें और सुरक्षित हो तो सर्किट अलग करें।",
+          explanationElectric3:"अच्छे अनुमान में पॉइंट की संख्या, केबल/फिटिंग की गुणवत्ता, पहुँच, टेस्टिंग और मरम्मत शामिल है या नहीं—यह साफ़ लिखें।",
+          explanationPlumber1:"प्रेशर टेस्ट छिपे लीकेज का पता लगाने में मदद करता है। सिस्टम का तय तरीका और दबाव अपनाएँ; पाइप निर्माता की सीमा पार न करें।",
+          explanationPlumber2:"सिर्फ़ एक नल प्रभावित हो तो पूरी बिल्डिंग की सप्लाई के बजाय एरेटर या स्थानीय वाल्व में रुकावट हो सकती है। पुराने फिटिंग को ज़ोर से न घुमाएँ।",
+          explanationPlumber3:"पक्का दाम बताने से पहले नल का प्रकार, कनेक्शन का साइज़, वाल्व तक पहुँच और पुराने थ्रेड की हालत जाँचें।",
+          explanationAc1:"कम रेफ्रिजरेंट रीडिंग का कारण लीकेज हो सकता है। गैस भरने से पहले सिस्टम जाँचें और वजह ढूँढें; केवल टॉप-अप को मरम्मत न मानें।",
+          explanationAc2:"कम कूलिंग की वजह एयरफ्लो, गंदी कॉइल, सेंसर या रेफ्रिजरेंट समस्या हो सकती है। सीलबंद सर्किट खोलने से पहले बुनियादी जाँच करें।",
+          explanationAc3:"पहले तय करें कि सर्विस में फ़िल्टर, इनडोर/आउटडोर कॉइल, ड्रेन, इलेक्ट्रिकल जाँच और मरम्मत शामिल हैं या नहीं।",
+          explanationCarpenter1:"रगड़ता या टेढ़ा दरवाज़ा हिंज एडजस्ट करने से ठीक हो सकता है। हार्डवेयर बदलने से पहले कैबिनेट, स्क्रू और गैप जाँचें।",
+          explanationCarpenter2:"सुरक्षित फिटिंग दीवार की सामग्री, भार, एंकर और छिपी सर्विस पर निर्भर करती है। ड्रिल करने से पहले जाँचें।",
+          explanationCarpenter3:"तैयार माप, बोर्ड का प्रकार/मोटाई, किनारे की फिनिश, हार्डवेयर, डिलीवरी और इंस्टॉलेशन लिखें।",
+          stepIsolation:"पहले जगह सुरक्षित करें। केवल तभी सप्लाई अलग करें जब आप प्रशिक्षित हों और सही टेस्टर से अलगाव पक्का कर सकें।",
+          stepInspect:"पूछें कि क्या बदला। कुछ खोलने से पहले प्रभावित जगह, मेक/मॉडल और दिखने वाली हालत नोट करें।",
+          stepTest:"उचित टेस्ट तरीका और रेटेड औज़ार इस्तेमाल करें। रीडिंग को उपकरण या सामग्री की स्पेसिफिकेशन से मिलाएँ।",
+          stepCause:"संभावित कारण एक-एक करके जाँचें; सुरक्षा उपकरण को बायपास न करें और खराबी छिपाकर सिस्टम न चलाएँ।",
+          stepExplain:"जाँच, विकल्प, पुर्ज़े और दाम ग्राहक को समझाएँ। मंज़ूरी के बाद मरम्मत करें, फिर टेस्ट और नतीजा दर्ज करें।",
+          stepPlumb1:"आइसोलेशन वाल्व ढूँढें और दिखाई देने वाले जोड़/फिटिंग देखें। पक्का करें कि दूसरे आउटलेट से पानी नहीं चल रहा।",
+          stepPlumb2:"पाइप सिस्टम के स्वीकृत तरीके और दबाव से टेस्ट करें। दबाव घटने और जोड़ पर नमी पर नज़र रखें।",
+          stepPlumb3:"टेस्ट नतीजा और शक वाली जगह लिखें। रास्ता साफ़ न हो तो दीवार खोलने से पहले आगे की जाँच तय करें।",
+          stepAc1:"मॉडल, समस्या, फ़िल्टर, एयरफ्लो और सर्विस इतिहास पक्का करें। जगह सुरक्षित करें और निर्माता की प्रक्रिया अपनाएँ।",
+          stepAc2:"बिजली सप्लाई और पहुँच योग्य कॉइल/ड्रेन सुरक्षित ढंग से देखें। सीलबंद सर्किट पर काम से पहले हालात लिखें।",
+          stepAc3:"रेफ्रिजरेंट केवल प्रशिक्षित तकनीशियन संभाले। सही रिकवरी और लीकेज जाँच अपनाएँ; गैस हवा में न छोड़ें।",
+          stepCarp1:"दरवाज़े का गैप, कैबिनेट का लेवल और हिंज स्क्रू देखें। हार्डवेयर एडजस्ट करते समय दरवाज़े को सहारा दें।",
+          stepCarp2:"दीवार का प्रकार और भार पक्का करें; छिपी सर्विस जाँचें। सतह और भार के अनुरूप फिक्सिंग चुनें।",
+          stepCarp3:"दो बार मापें, तैयार साइज़ और रास्ता पक्का करें। सामग्री, फिनिश, डिलीवरी और काम लिखें।",
+          toolElectric:"वोल्टेज टेस्टर",toolMultimeter:"मल्टीमीटर",toolInsulated:"इंसुलेटेड औज़ार",toolPpe:"उचित PPE",toolClamp:"क्लैंप मीटर",
+          toolPressure:"प्रेशर गेज / टेस्ट पंप",toolWrench:"एडजस्टेबल रिंच",toolTorch:"टॉर्च",toolTape:"मापने का फीता",toolLeak:"लीक जाँच घोल",
+          toolManifold:"निर्माता द्वारा स्वीकृत गेज",toolThermometer:"थर्मामीटर",toolVacuum:"वैक्यूम पंप (ज़रूरत पर)",toolBrush:"मुलायम कॉइल ब्रश",
+          toolDriver:"स्क्रूड्राइवर सेट",toolLevel:"स्पिरिट लेवल",toolDrill:"उचित ड्रिल और बिट",toolAnchor:"रेटेड एंकर",toolSquare:"ट्राय स्क्वायर",
+          lead1:"पास के ग्राहक को मरम्मत में मदद चाहिए।",lead2:"ग्राहक साइट विज़िट और अनुमान चाहते हैं।",lead3:"स्थानीय ग्राहक ने मेंटेनेंस जाँच माँगी है।",leadArea:"इलाका",noName:"उस्ताद",emptyQueue:"अभी कोई रिक्वेस्ट नहीं। डेमो ग्राहक रिक्वेस्ट आज़माएँ।"
+        }
+      };
+      const trades = ["electrician","plumber","ac","carpenter"];
+      const tradeNames = {
+        electrician:{en:"Electrician",te:"ఎలక్ట్రీషియన్",hi:"इलेक्ट्रिशियन"},
+        plumber:{en:"Plumber",te:"ప్లంబర్",hi:"प्लंबर"},
+        ac:{en:"AC & Appliance Technician",te:"AC & ఉపకరణాల టెక్నీషియన్",hi:"AC और उपकरण तकनीशियन"},
+        carpenter:{en:"Carpenter",te:"కార్పెంటర్",hi:"बढ़ई"}
+      };
+      const scenarios = {
+        electrician:[
+          {id:"electric1",material:180,tools:["toolElectric","toolMultimeter","toolInsulated","toolPpe"],steps:["stepIsolation","stepInspect","stepTest","stepCause","stepExplain"]},
+          {id:"electric2",material:120,tools:["toolElectric","toolMultimeter","toolInsulated","toolPpe"],steps:["stepIsolation","stepInspect","stepTest","stepCause","stepExplain"]},
+          {id:"electric3",material:350,tools:["toolTape","toolMultimeter","toolInsulated","toolPpe"],steps:["stepInspect","stepTest","stepExplain"]}
+        ],
+        plumber:[
+          {id:"plumber1",material:250,tools:["toolPressure","toolWrench","toolTorch","toolTape"],steps:["stepPlumb1","stepPlumb2","stepPlumb3","stepExplain"]},
+          {id:"plumber2",material:100,tools:["toolWrench","toolTorch","toolTape"],steps:["stepPlumb1","stepInspect","stepPlumb3","stepExplain"]},
+          {id:"plumber3",material:200,tools:["toolWrench","toolTape","toolTorch"],steps:["stepPlumb1","stepInspect","stepExplain"]}
+        ],
+        ac:[
+          {id:"ac1",material:1800,tools:["toolManifold","toolThermometer","toolVacuum","toolPpe"],steps:["stepAc1","stepAc2","stepAc3","stepExplain"]},
+          {id:"ac2",material:300,tools:["toolThermometer","toolElectric","toolBrush","toolPpe"],steps:["stepAc1","stepAc2","stepTest","stepExplain"]},
+          {id:"ac3",material:500,tools:["toolThermometer","toolBrush","toolElectric","toolPpe"],steps:["stepAc1","stepAc2","stepExplain"]}
+        ],
+        carpenter:[
+          {id:"carpenter1",material:180,tools:["toolDriver","toolLevel","toolTape","toolSquare"],steps:["stepCarp1","stepInspect","stepTest","stepExplain"]},
+          {id:"carpenter2",material:250,tools:["toolDrill","toolAnchor","toolLevel","toolElectric"],steps:["stepCarp2","stepInspect","stepTest","stepExplain"]},
+          {id:"carpenter3",material:450,tools:["toolTape","toolSquare","toolLevel","toolDriver"],steps:["stepCarp3","stepInspect","stepExplain"]}
+        ]
+      };
+      const keys = {profile:"ustaad-ai-profile-v1",leads:"ustaad-ai-leads-v1",language:"ustaad-ai-language-v1"};
+      const $ = id => document.getElementById(id);
+      let lang = "en", currentScenario = null, recognition = null, lastReadText = "";
+      const t = key => translations[lang][key] || translations.en[key] || key;
+      function safeRead(key,fallback) {
+        try { const value=localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+        catch { return fallback; }
+      }
+      function safeWrite(key,value) {
+        try { localStorage.setItem(key,JSON.stringify(value)); return true; }
+        catch { return false; }
+      }
+      function getProfile() {
+        const saved=safeRead(keys.profile,{});
+        return {
+          name:typeof saved.name==="string" ? saved.name : "",
+          trade:trades.includes(saved.trade) ? saved.trade : "electrician",
+          locality:typeof saved.locality==="string" ? saved.locality : "Hyderabad",
+          rate:Number.isFinite(Number(saved.rate)) ? Math.min(50000,Math.max(100,Number(saved.rate))) : 500
+        };
+      }
+      function getLeads() {
+        const saved=safeRead(keys.leads,[]);
+        return Array.isArray(saved) ? saved.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string") : [];
+      }
+      const tradeLabel=value=>tradeNames[value]?.[lang]||tradeNames.electrician[lang];
+      function setLanguage(next) {
+        if (!translations[next]) return;
+        lang=next;
+        safeWrite(keys.language,lang);
+        document.documentElement.lang=lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN";
+        document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+        document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
+        document.querySelectorAll(".lang-btn").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang)));
+        renderScenarios(); renderProfile(); renderQueue();
+        if (currentScenario?.scenarioPreset) {
+          currentScenario.question=t("scenario"+capitalize(currentScenario.item.id));
+          $("questionInput").value=currentScenario.question;
+        }
+        if (currentScenario) renderDiagnosis(currentScenario);
+        if (recognition) recognition.lang=lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN";
+      }
+      const capitalize=s=>s.charAt(0).toUpperCase()+s.slice(1);
+      function renderScenarios() {
+        const list=$("scenarioList"), trade=$("tradeSelect").value;
+        list.replaceChildren();
+        scenarios[trade].forEach(item=>{
+          const button=document.createElement("button");
+          button.type="button"; button.className="scenario-btn"; button.textContent=t("scenario"+capitalize(item.id));
+          button.addEventListener("click",()=>{
+            currentScenario={trade,item,question:button.textContent,scenarioPreset:true};
+            $("questionInput").value=button.textContent;
+            renderDiagnosis(currentScenario);
+          });
+          list.append(button);
+        });
+      }
+      function makeScenario(trade,question) {
+        const q=question.toLowerCase(), options=scenarios[trade];
+        let item;
+        if (trade==="electrician") item=/socket|spark|overheat|సాకెట్|చిమ్మ|सॉकेट/.test(q)?options[1]:/light|install|లైట్|लाइट/.test(q)?options[2]:options[0];
+        else if (trade==="plumber") item=/cpvc|concealed|pressure|leak|లీక్|लीक|प्रेशर/.test(q)?options[0]:/tap|low.*pressure|ట్యాప్|नल/.test(q)?options[1]:options[2];
+        else if (trade==="ac") item=/gas|refill|refrigerant|1\.5|గ్యాస్|गैस/.test(q)?options[0]:/not cool|cooling|చల్ల|ठंडा/.test(q)?options[1]:options[2];
+        else item=/shelf|wall|షెల్ఫ్|शेल्फ/.test(q)?options[1]:/desk|measure|డెస్క్|मेज़/.test(q)?options[2]:options[0];
+        return {trade,item,question,scenarioPreset:false};
+      }
+      function el(tag,className,text) {
+        const node=document.createElement(tag);
+        if(className) node.className=className;
+        if(text!==undefined) node.textContent=text;
+        return node;
+      }
+      function rupees(amount) {
+        const locale=lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN";
+        return new Intl.NumberFormat(locale,{style:"currency",currency:"INR",maximumFractionDigits:0}).format(amount);
+      }
+      function renderDiagnosis(data) {
+        currentScenario=data;
+        const {item,question}=data, section=$("result"), inner=$("resultInner");
+        inner.replaceChildren();
+        const top=el("div","result-top"), heading=el("div","");
+        const title=el("h3","",question||t("resultHeading"));
+        title.id="resultTitle";
+        heading.append(el("p","section-label",t("diagnosisLabel")),title);
+        top.append(heading,el("span","tag",t("scenarioChosen")));
+        inner.append(top,el("p","result-intro",t("scenarioIntro")));
+        const grid=el("div","result-grid"), checks=el("div","subcard");
+        checks.append(el("h4","",t("checksHeading")));
+        const steps=el("ol","step-list");
+        item.steps.forEach(key=>steps.append(el("li","",t(key))));
+        checks.append(steps);
+        const tools=el("div","subcard");
+        tools.append(el("h4","",t("toolsHeading")));
+        const toolList=el("ul","tool-list");
+        item.tools.forEach(key=>toolList.append(el("li","",t(key))));
+        tools.append(toolList); grid.append(checks,tools); inner.append(grid);
+        const profile=getProfile(), labor=profile.rate, total=labor+item.material, cost=el("div","cost-card");
+        const costHead=el("div","cost-head");
+        costHead.append(el("h4","",t("quoteHeading")),el("span","",t("estimateNote")));
+        const lines=el("div","cost-lines"), laborLine=el("div","cost-line"), materialLine=el("div","cost-line");
+        laborLine.append(el("span","",t("laborLine")),el("strong","",rupees(labor)));
+        materialLine.append(el("span","",t("materialsLine")),el("strong","",rupees(item.material)));
+        lines.append(laborLine,materialLine);
+        const totalLine=el("div","cost-total");
+        totalLine.append(el("span","",t("totalLine")),el("strong","",rupees(total)));
+        cost.append(costHead,lines,totalLine); inner.append(cost);
+        const explanation=t("explanation"+capitalize(item.id))||t("genericExplain");
+        inner.append(el("p","result-intro",explanation),el("p","safety-note",t("safetyFooter")+" "+t("quoteDisclaimer")));
+        section.classList.add("visible"); $("readAloudBtn").hidden=false;
+        lastReadText=[question,explanation,item.steps.map(t).join(". "),`${t("totalLine")} ${rupees(total)}`].join(". ");
+      }
+      function renderProfile() {
+        const profile=getProfile();
+        $("workerName").value=profile.name; $("profileTrade").value=profile.trade;
+        $("workerRate").value=String(profile.rate); $("workerLocality").value=profile.locality;
+        const name=profile.name.trim()||t("noName");
+        $("previewName").textContent=name; $("previewSkill").textContent=tradeLabel(profile.trade);
+        $("previewLocality").textContent=profile.locality.trim()||"—"; $("previewRate").textContent=rupees(profile.rate);
+        $("avatarInitial").textContent=Array.from(name)[0].toLocaleUpperCase(lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN");
+      }
+      function renderQueue() {
+        const queue=$("queueList"), leads=getLeads();
+        queue.replaceChildren(); $("leadCount").textContent=String(leads.length);
+        if(!leads.length) {
+          const empty=el("div","empty-state");
+          empty.append(el("span","","＋"),el("span","",t("emptyQueue")||"No requests yet. Try a demo customer request."));
+          queue.append(empty); return;
+        }
+        leads.forEach(lead=>{
+          const card=el("article","lead-card"), head=el("div","lead-top");
+          head.append(el("p","lead-title",lead.title),el("span","lead-time",lead.time||""));
+          card.append(head,el("p","lead-detail",`${t("from")} ${lead.customer||t("customerRequest")} · ${t("leadArea")}: ${lead.locality||"—"}`));
+          card.append(el("p","lead-detail",`${t("rateRange")}: ${rupees(lead.rate||getProfile().rate)}`));
+          const actions=el("div","lead-actions"), status=el("span","lead-status"+(lead.accepted?" accepted":""),lead.accepted?t("accepted"):t("customerRequest"));
+          const buttons=el("div",""); buttons.style.cssText="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px";
+          if(!lead.accepted) {
+            const accept=el("button","btn btn-quiet",t("accept")); accept.type="button";
+            accept.addEventListener("click",()=>updateLead(lead.id,{accepted:true})); buttons.append(accept);
+          }
+          const remove=el("button","btn btn-quiet",t("remove")); remove.type="button";
+          remove.addEventListener("click",()=>removeLead(lead.id)); buttons.append(remove);
+          actions.append(status,buttons); card.append(actions); queue.append(card);
+        });
+      }
+      function updateLead(id,changes) {
+        safeWrite(keys.leads,getLeads().map(lead=>lead.id===id?{...lead,...changes}:lead)); renderQueue();
+      }
+      function removeLead(id) { safeWrite(keys.leads,getLeads().filter(lead=>lead.id!==id)); renderQueue(); }
+      function addLead() {
+        const leads=getLeads(), profile=getProfile(), index=leads.length%3;
+        const customerNames={en:["Ravi K.","Meena S.","Sanjay P."],te:["రవి K.","మీన S.","సంజయ్ P."],hi:["रवि K.","मीना S.","संजय P."]};
+        const lead={
+          id:typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          title:t("customerTitle"),customer:customerNames[lang][index],locality:profile.locality,rate:profile.rate,accepted:false,
+          time:new Intl.DateTimeFormat(lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN",{hour:"numeric",minute:"2-digit"}).format(new Date())
+        };
+        leads.unshift(lead);
+        if(safeWrite(keys.leads,leads)) renderQueue();
+      }
+      document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
+      $("tradeSelect").addEventListener("change",()=>{
+        currentScenario=null; renderScenarios(); $("result").classList.remove("visible"); $("readAloudBtn").hidden=true;
+      });
+      $("diagnoseBtn").addEventListener("click",()=>{
+        const question=$("questionInput").value.trim();
+        if(!question) {
+          $("questionInput").focus(); $("questionInput").setCustomValidity(t("inputRequired")); $("questionInput").reportValidity();
+          $("questionInput").addEventListener("input",()=>$("questionInput").setCustomValidity(""),{once:true}); return;
+        }
+        const data=currentScenario&&currentScenario.question===question&&currentScenario.trade===$("tradeSelect").value
+          ?currentScenario:makeScenario($("tradeSelect").value,question);
+        renderDiagnosis(data);
+      });
+      $("questionInput").addEventListener("input",()=>{
+        if(currentScenario&&currentScenario.question!==$("questionInput").value.trim()) currentScenario=null;
+      });
+      $("micBtn").addEventListener("click",()=>{
+        const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+        if(!SpeechRecognition) { $("voiceHint").textContent=t("micUnavailable"); return; }
+        if(recognition) { try { recognition.stop(); } catch {} return; }
+        recognition=new SpeechRecognition();
+        recognition.lang=lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN";
+        recognition.interimResults=true; recognition.continuous=false;
+        const originalHint=t("voiceHint");
+        $("micBtn").classList.add("listening"); $("voiceHint").textContent=t("listening");
+        recognition.onresult=event=>{
+          let transcript="";
+          for(let i=0;i<event.results.length;i++) transcript+=event.results[i][0].transcript;
+          $("questionInput").value=transcript; currentScenario=null;
+        };
+        recognition.onerror=()=>{ $("voiceHint").textContent=t("micError"); };
+        recognition.onend=()=>{
+          $("micBtn").classList.remove("listening"); recognition=null;
+          if($("voiceHint").textContent===t("listening")) $("voiceHint").textContent=originalHint;
+        };
+        try { recognition.start(); }
+        catch { recognition=null; $("micBtn").classList.remove("listening"); $("voiceHint").textContent=t("micError"); }
+      });
+      $("readAloudBtn").addEventListener("click",()=>{
+        if(!("speechSynthesis" in window)||!lastReadText) { $("voiceHint").textContent=t("readUnsupported"); return; }
+        window.speechSynthesis.cancel();
+        const utterance=new SpeechSynthesisUtterance(lastReadText);
+        utterance.lang=lang==="te"?"te-IN":lang==="hi"?"hi-IN":"en-IN";
+        window.speechSynthesis.speak(utterance);
+      });
+      $("profileForm").addEventListener("submit",event=>{
+        event.preventDefault();
+        const inputRate=Number($("workerRate").value);
+        const profile={
+          name:$("workerName").value.trim().slice(0,40),
+          trade:trades.includes($("profileTrade").value)?$("profileTrade").value:"electrician",
+          rate:Number.isFinite(inputRate)&&inputRate>0?Math.min(50000,Math.max(100,inputRate)):500,
+          locality:$("workerLocality").value.trim().slice(0,50)
+        };
+        if(safeWrite(keys.profile,profile)) {
+          renderProfile(); $("saveNote").textContent=t("profileSaved");
+          if(currentScenario) renderDiagnosis(currentScenario);
+          window.setTimeout(()=>{$("saveNote").textContent="";},2600);
+        } else $("saveNote").textContent="Could not save. Check browser storage settings.";
+      });
+      $("addLeadBtn").addEventListener("click",addLead);
+      const storedLang=safeRead(keys.language,"en");
+      $("tradeSelect").value=getProfile().trade;
+      setLanguage(translations[storedLang]?storedLang:"en");
+    })();
+  </script>
+</body>
 </html>
-
